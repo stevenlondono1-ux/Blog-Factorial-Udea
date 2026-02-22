@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>El Factorial - Versión Interactiva</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#4e73df,#1cc88a);
+    overflow:hidden;
+}
+
+.seccion{
+    display:none;
+    height:100vh;
+    width:100%;
+    color:white;
+    text-align:center;
+    padding:40px;
+    box-sizing:border-box;
+    animation: aparecer 0.8s ease;
+}
+
+.activa{
+    display:block;
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:translateX(40px);}
+    to{opacity:1; transform:translateX(0);}
+}
+
+h1{
+    font-size:40px;
+}
+
+p{
+    font-size:22px;
+    max-width:700px;
+    margin:auto;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:#f6c23e;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#e0a800;
+}
+
+.personaje{
+    width:160px;
+    animation: flotar 3s infinite ease-in-out;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+input{
+    padding:8px;
+    font-size:18px;
+    text-align:center;
+    width:120px;
+}
+
+.correcto{
+    color:yellow;
+    font-weight:bold;
+}
+
+.incorrecto{
+    color:red;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SECCIÓN 1 -->
+<div class="seccion activa" id="s1">
+<h1>¿Qué es el factorial?</h1>
+<img class="personaje" src="https://cdn-icons-png.flaticon.com/512/4140/4140047.png">
+<p>
+Esta operación matemática tiene un amplio uso en diferentes áreas,
+especialmente en probabilidad. Se define la factorial de un número, denotado
+como n!, como el producto de todos los enteros positivos menores o iguales a n.
+El factorial de un número es la multiplicación de todos los enteros positivos desde
+uno hasta el propio número..
+</p>
+<button onclick="hablar(definicionTexto)">🔊 Escuchar definición</button>
+<br>
+<button onclick="cambiar(2)">Siguiente</button>
+</div>
+
+<!-- SECCIÓN 2 -->
+<div class="seccion" id="s2">
+<h1>¿Cómo se representa?</h1>
+<img class="personaje" src="https://cdn-icons-png.flaticon.com/512/4140/4140051.png">
+<p>
+El factorial se representa con el signo de admiración.
+Por ejemplo, cinco factorial se escribe cinco signo de admiración.
+</p>
+<button onclick="hablar('El factorial se representa con el signo de admiración. Cinco factorial se escribe cinco signo de admiración.')">
+🔊 Escuchar
+</button>
+<br>
+<button onclick="cambiar(1)">Anterior</button>
+<button onclick="cambiar(3)">Siguiente</button>
+</div>
+
+<!-- SECCIÓN 3 -->
+<div class="seccion" id="s3">
+<h1>¿Cuánto vale cero factorial?</h1>
+<img class="personaje" src="https://cdn-icons-png.flaticon.com/512/4140/4140037.png">
+<p>
+Cero factorial es igual a uno.
+Esto ocurre porque en matemáticas el producto vacío es igual a uno.
+</p>
+<button onclick="hablar('Cero factorial es igual a uno porque el producto vacío es igual a uno.')">
+🔊 Escuchar
+</button>
+<br>
+<button onclick="cambiar(2)">Anterior</button>
+<button onclick="cambiar(4)">Siguiente</button>
+</div>
+
+<!-- SECCIÓN 4 -->
+<div class="seccion" id="s4">
+<h1>Calculadora</h1>
+<p>Escribe un número:</p>
+<input type="number" id="num">
+<br>
+<button onclick="calcular()">Calcular</button>
+<h2 id="res"></h2>
+<br>
+<button onclick="cambiar(3)">Anterior</button>
+<button onclick="cambiar(5)">Siguiente</button>
+</div>
+
+<!-- SECCIÓN 5 -->
+<div class="seccion" id="s5">
+<h1>Quiz Interactivo</h1>
+
+<p>¿Cuánto es 4 factorial?</p>
+<input type="number" id="r1">
+<button onclick="verificar(24,'m1')">Responder</button>
+<p id="m1"></p>
+
+<p>¿Cuánto es 3 factorial?</p>
+<input type="number" id="r2">
+<button onclick="verificar(6,'m2')">Responder</button>
+<p id="m2"></p>
+
+<br>
+<button onclick="cambiar(4)">Anterior</button>
+</div>
+
+<script>
+const definicionTexto = `
+Esta operación matemática tiene un amplio uso en diferentes áreas,
+especialmente en probabilidad.
+Se define la factorial de un número, denotado como ene signo de admiración,
+como el producto de todos los enteros positivos menores o iguales a ene.
+El factorial de un número es la multiplicación de todos los enteros positivos
+desde uno hasta el propio número.
+`;
+function leerDefinicion(){
+
+    const texto = "Esta operación matemática tiene un amplio uso en diferentes áreas, especialmente en probabilidad. " +
+    "Se define la factorial de un número, denotado como ene signo de admiración, como el producto de todos los enteros positivos menores o iguales a ene. " +
+    "El factorial de un número es la multiplicación de todos los enteros positivos desde uno hasta el propio número.";
+
+    hablarTexto(texto);
+}
+
+function cambiar(n){
+    let secciones = document.querySelectorAll(".seccion");
+    secciones.forEach(sec => sec.classList.remove("activa"));
+    document.getElementById("s"+n).classList.add("activa");
+}
+
+function hablar(texto){
+
+    const synth = window.speechSynthesis;
+    synth.cancel();
+
+    const utter = new SpeechSynthesisUtterance(texto);
+
+    function asignarVoz(){
+        const voces = synth.getVoices();
+
+        let vozEspanol = voces.find(v => v.lang.startsWith("es"));
+
+        if(vozEspanol){
+            utter.voice = vozEspanol;
+        }
+
+        utter.lang = "es-ES";
+        utter.rate = 0.95;
+        utter.pitch = 1;
+
+        synth.speak(utter);
+    }
+
+    if(synth.getVoices().length === 0){
+        synth.onvoiceschanged = asignarVoz;
+    } else {
+        asignarVoz();
+    }
+}
+
+function calcular(){
+    let n = parseInt(document.getElementById("num").value);
+    if(isNaN(n) || n<0){
+        document.getElementById("res").innerHTML="Número no válido";
+        return;
+    }
+    let f=1;
+    for(let i=1;i<=n;i++){ f*=i; }
+    document.getElementById("res").innerHTML = n + "! = " + f;
+    hablarTexto(n + " factorial es igual a " + f);
+}
+
+function verificar(correcta,id){
+    let valor = event.target.previousElementSibling.value;
+    let mensaje = document.getElementById(id);
+    if(parseInt(valor)===correcta){
+        mensaje.innerHTML="¡Correcto!";
+        mensaje.className="correcto";
+        hablarTexto("Muy bien, respuesta correcta");
+    }else{
+        mensaje.innerHTML="Intenta otra vez";
+        mensaje.className="incorrecto";
+        hablarTexto("Respuesta incorrecta");
+    }
+}
+
+</script>
+
+</body>
+</html>
